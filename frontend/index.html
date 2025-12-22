@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeLearn - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg w-96">
+        <h2 class="text-2xl font-bold mb-6 text-center text-blue-600">CodeLearn</h2>
+        
+        <div class="flex justify-center mb-4">
+            <button onclick="showForm('login')" id="btnLogin" class="px-4 py-2 bg-blue-500 text-white rounded-l-md">Login</button>
+            <button onclick="showForm('register')" id="btnReg" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-r-md">Daftar</button>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+            <input type="email" id="loginEmail" placeholder="Email" class="w-full p-2 border rounded" required>
+            <input type="password" id="loginPass" placeholder="Password" class="w-full p-2 border rounded" required>
+            <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Masuk</button>
+        </form>
+
+        <form id="registerForm" class="space-y-4 hidden">
+            <input type="text" id="regUser" placeholder="Username" class="w-full p-2 border rounded" required>
+            <input type="email" id="regEmail" placeholder="Email" class="w-full p-2 border rounded" required>
+            <input type="password" id="regPass" placeholder="Password" class="w-full p-2 border rounded" required>
+            <select id="regRole" class="w-full p-2 border rounded">
+                <option value="pelajar">Pelajar</option>
+                <option value="pakar">Pakar</option>
+            </select>
+            <button type="submit" class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700">Daftar</button>
+        </form>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        function showForm(type) {
+            if (type === 'login') {
+                document.getElementById('loginForm').classList.remove('hidden');
+                document.getElementById('registerForm').classList.add('hidden');
+            } else {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('registerForm').classList.remove('hidden');
+            }
+        }
+
+        // Handle Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPass').value;
+
+            const res = await fetchAPI('/auth/login', 'POST', { email, password });
+            const data = await res.json();
+
+            if (res.ok) {
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('role', data.role);
+                
+                if(data.role === 'pelajar') window.location.href = 'student.html';
+                else if(data.role === 'pakar') window.location.href = 'expert.html';
+                else if(data.role === 'admin') window.location.href = 'admin.html';
+            } else {
+                alert(data.message);
+            }
+        });
+
+        // Handle Register
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const body = {
+                username: document.getElementById('regUser').value,
+                email: document.getElementById('regEmail').value,
+                password: document.getElementById('regPass').value,
+                role: document.getElementById('regRole').value
+            };
+            const res = await fetchAPI('/auth/register', 'POST', body);
+            const data = await res.json();
+            alert(data.message);
+            if (res.ok) showForm('login');
+        });
+    </script>
+</body>
+</html>

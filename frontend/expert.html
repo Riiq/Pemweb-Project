@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Dashboard Pakar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <nav class="bg-purple-700 p-4 text-white flex justify-between">
+        <h1 class="font-bold text-xl">CodeLearn - Pakar</h1>
+        <button onclick="logout()" class="bg-red-500 px-3 py-1 rounded">Logout</button>
+    </nav>
+
+    <div class="container mx-auto p-6">
+        <div class="bg-white p-6 rounded shadow mb-8">
+            <h3 class="font-bold text-lg mb-4">Buat Course Baru</h3>
+            <form id="createCourseForm" class="flex gap-4">
+                <input type="text" id="cTitle" placeholder="Judul Course" class="flex-1 p-2 border rounded" required>
+                <input type="text" id="cDesc" placeholder="Deskripsi Singkat" class="flex-1 p-2 border rounded" required>
+                <button type="submit" class="bg-purple-600 text-white px-6 rounded">Buat</button>
+            </form>
+        </div>
+
+        <h3 class="font-bold text-lg mb-4">Course Saya (Kelola Konten)</h3>
+        <div id="myCourses" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        checkAuth('pakar');
+
+        async function loadExpertData() {
+            const res = await fetchAPI('/expert/dashboard');
+            const data = await res.json();
+
+            document.getElementById('myCourses').innerHTML = data.courses.map(c => `
+                <div class="bg-white p-4 rounded shadow border-l-4 ${c.status === 'published' ? 'border-green-500' : 'border-yellow-500'}">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-lg">${c.title}</h4>
+                            <span class="text-xs bg-gray-200 px-2 py-1 rounded">Status: ${c.status}</span>
+                        </div>
+                        <button onclick="addMaterial(${c.id})" class="text-blue-600 text-sm hover:underline">+ Tambah Materi</button>
+                    </div>
+                    <p class="text-gray-600 mt-2 text-sm">${c.description}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('createCourseForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const body = {
+                title: document.getElementById('cTitle').value,
+                description: document.getElementById('cDesc').value
+            };
+            const res = await fetchAPI('/courses', 'POST', body);
+            const data = await res.json();
+            alert(data.message);
+            if(res.ok) loadExpertData();
+        });
+
+        async function addMaterial(courseId) {
+            const title = prompt("Judul Materi:");
+            const body = prompt("Isi Materi / Link Video:");
+            if (title && body) {
+                const res = await fetchAPI(`/courses/${courseId}/materials`, 'POST', { title, content_body: body, type: 'text' });
+                alert((await res.json()).message);
+            }
+        }
+
+        loadExpertData();
+    </script>
+</body>
+</html>

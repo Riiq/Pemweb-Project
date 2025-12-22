@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Masterclass - CodeLearn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { dark: '#0B0F19', card: '#111827', primary: '#00E376' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['Fira Code', 'monospace'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark text-white font-sans antialiased flex flex-col h-screen overflow-hidden">
+
+    <header class="h-14 border-b border-gray-800 flex items-center justify-between px-6 bg-card shrink-0">
+        <div class="flex items-center gap-4">
+            <a href="dashboard.html" class="text-gray-400 hover:text-white transition"><i class="fas fa-arrow-left"></i></a>
+            <h1 class="font-bold text-sm md:text-base">Python Masterclass: 4. Data Structures</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="hidden md:flex items-center gap-2 text-xs font-bold text-gray-400">
+                <div class="w-24 bg-gray-800 h-2 rounded-full overflow-hidden">
+                    <div class="bg-primary h-full w-[65%]"></div>
+                </div>
+                65% Complete
+            </div>
+            <button class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-1.5 rounded text-sm font-bold transition">Get Help</button>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        
+        <aside class="w-80 bg-card border-r border-gray-800 flex flex-col hidden lg:flex shrink-0">
+            <div class="p-4 border-b border-gray-800 font-bold text-sm uppercase text-gray-500">Course Content</div>
+            <div class="overflow-y-auto flex-1 custom-scrollbar">
+                <div class="border-b border-gray-800">
+                    <div class="px-4 py-3 bg-gray-800/50 font-bold text-sm flex justify-between items-center cursor-pointer">
+                        1. Introduction <i class="fas fa-check text-primary text-xs"></i>
+                    </div>
+                </div>
+                <div class="border-b border-gray-800">
+                    <div class="px-4 py-3 bg-gray-800/50 font-bold text-sm flex justify-between items-center cursor-pointer">
+                        2. Variables & Types <i class="fas fa-check text-primary text-xs"></i>
+                    </div>
+                </div>
+                <div class="border-b border-gray-800">
+                    <div class="px-4 py-3 bg-gray-800/50 font-bold text-sm flex justify-between items-center cursor-pointer">
+                        3. Control Flow <i class="fas fa-check text-primary text-xs"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="px-4 py-3 bg-primary/10 text-primary font-bold text-sm flex justify-between items-center cursor-pointer border-l-4 border-primary">
+                        4. Data Structures
+                    </div>
+                    <ul class="text-sm">
+                        <li class="px-8 py-3 text-gray-400 hover:bg-gray-800 hover:text-white cursor-pointer flex gap-2 items-center">
+                            <i class="fas fa-check-circle text-primary text-xs"></i> Lists Intro
+                        </li>
+                        <li class="px-8 py-3 bg-gray-800 text-white cursor-pointer flex gap-2 items-center font-bold">
+                            <i class="fas fa-play-circle text-xs"></i> Dictionary Basics
+                        </li>
+                        <li class="px-8 py-3 text-gray-400 hover:bg-gray-800 hover:text-white cursor-pointer flex gap-2 items-center">
+                            <i class="far fa-circle text-xs"></i> Tuple Unpacking
+                        </li>
+                        <li class="px-8 py-3 text-gray-400 hover:bg-gray-800 hover:text-white cursor-pointer flex gap-2 items-center">
+                            <i class="fas fa-code text-xs"></i> Challenge: Sets
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col min-w-0 bg-dark overflow-y-auto">
+            <div class="p-8 max-w-4xl mx-auto w-full">
+                <div class="aspect-video bg-black rounded-xl border border-gray-800 mb-8 flex items-center justify-center relative group cursor-pointer shadow-2xl">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80')] bg-cover opacity-50 group-hover:opacity-30 transition"></div>
+                    <button class="w-20 h-20 bg-primary rounded-full flex items-center justify-center text-black text-2xl relative z-10 hover:scale-110 transition shadow-[0_0_30px_rgba(0,227,118,0.5)]">
+                        <i class="fas fa-play ml-1"></i>
+                    </button>
+                </div>
+
+                <h2 class="text-3xl font-bold mb-4">Understanding Python Dictionaries</h2>
+                <div class="prose prose-invert max-w-none text-gray-300">
+                    <p class="mb-4">Dictionaries are used to store data values in key:value pairs. A dictionary is a collection which is ordered*, changeable and do not allow duplicates.</p>
+                    <p class="mb-4">As of Python version 3.7, dictionaries are ordered. In Python 3.6 and earlier, dictionaries are unordered.</p>
+                </div>
+
+                <div class="mt-10 border border-gray-700 rounded-xl overflow-hidden shadow-2xl">
+                    <div class="bg-gray-900 px-4 py-2 flex items-center justify-between border-b border-gray-800">
+                        <span class="text-xs font-mono text-gray-400">main.py</span>
+                        <button class="text-xs bg-primary text-black px-3 py-1 rounded font-bold hover:bg-green-400 transition"><i class="fas fa-play mr-1"></i> Run Code</button>
+                    </div>
+                    <div class="flex flex-col md:flex-row h-64">
+                        <textarea class="flex-1 bg-[#0d1117] text-gray-300 font-mono p-4 text-sm focus:outline-none resize-none" spellcheck="false">
+# Create a dictionary
+thisdict = {
+  "brand": "Ford",
+  "model": "Mustang",
+  "year": 1964
+}
+
+# Print the dictionary
+print(thisdict)
+                        </textarea>
+                        <div class="w-full md:w-1/3 bg-black border-l border-gray-800 p-4 font-mono text-xs text-green-500 overflow-y-auto">
+                            > Output will appear here...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-10 pb-10">
+                    <button class="px-6 py-3 border border-gray-700 rounded-lg text-gray-400 hover:text-white hover:border-gray-500 font-bold transition">Previous Lesson</button>
+                    <button class="px-6 py-3 bg-primary text-black rounded-lg font-bold hover:shadow-[0_0_15px_rgba(0,227,118,0.4)] transition">Next Lesson <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

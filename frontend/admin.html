@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Dashboard Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <nav class="bg-gray-800 p-4 text-white flex justify-between">
+        <h1 class="font-bold text-xl">Admin Panel</h1>
+        <button onclick="logout()" class="bg-red-500 px-3 py-1 rounded">Logout</button>
+    </nav>
+
+    <div class="container mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <div class="bg-white p-6 rounded shadow">
+            <h3 class="font-bold text-lg mb-4 border-b pb-2">Moderasi Course</h3>
+            <p class="text-sm text-gray-500 mb-4">Course yang menunggu persetujuan:</p>
+            <div id="pendingCourses" class="space-y-4">
+                </div>
+        </div>
+
+        <div class="bg-white p-6 rounded shadow">
+            <h3 class="font-bold text-lg mb-4 border-b pb-2">Verifikasi Pakar & Hapus User</h3>
+            <div class="flex gap-2 mb-4">
+                <input type="text" id="userIdInput" placeholder="ID User" class="border p-2 rounded w-20">
+                <button onclick="verifyUser()" class="bg-green-600 text-white px-3 rounded text-sm">Verif Pakar</button>
+                <button onclick="deleteUser()" class="bg-red-600 text-white px-3 rounded text-sm">Hapus User</button>
+            </div>
+            <p class="text-xs text-gray-500">*Gunakan Postman/DB untuk melihat ID user saat ini karena keterbatasan UI.</p>
+        </div>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        checkAuth('admin');
+
+        // Note: Anda perlu endpoint GET /admin/pending-courses di backend untuk mengisi list ini secara dinamis.
+        // Di sini saya simulasikan fetching semua course lalu filter di frontend (tidak efisien tapi bekerja untuk demo).
+        async function loadPendingCourses() {
+            const res = await fetchAPI('/courses/search?keyword='); // Ambil semua
+            const courses = await res.json();
+            
+            const pending = courses.filter(c => c.status === 'pending');
+            
+            document.getElementById('pendingCourses').innerHTML = pending.length ? pending.map(c => `
+                <div class="flex justify-between items-center border p-3 rounded">
+                    <div>
+                        <h4 class="font-bold">${c.title}</h4>
+                        <span class="text-xs text-gray-500">ID: ${c.id}</span>
+                    </div>
+                    <div class="space-x-2">
+                        <button onclick="moderateCourse(${c.id}, 'published')" class="text-green-600 hover:font-bold">Approve</button>
+                        <button onclick="moderateCourse(${c.id}, 'rejected')" class="text-red-600 hover:font-bold">Reject</button>
+                    </div>
+                </div>
+            `).join('') : '<p class="text-gray-400">Tidak ada course pending.</p>';
+        }
+
+        async function moderateCourse(id, status) {
+            const res = await fetchAPI(`/admin/courses/${id}/status`, 'PUT', { status });
+            alert((await res.json()).message);
+            loadPendingCourses();
+        }
+
+        async function verifyUser() {
+            const id = document.getElementById('userIdInput').value;
+            if(!id) return;
+            const res = await fetchAPI(`/admin/verify-user/${id}`, 'PUT');
+            alert((await res.json()).message);
+        }
+
+        async function deleteUser() {
+            const id = document.getElementById('userIdInput').value;
+            if(!id) return;
+            if(!confirm("Yakin hapus user ini?")) return;
+            const res = await fetchAPI(`/admin/users/${id}`, 'DELETE');
+            alert((await res.json()).message);
+        }
+
+        loadPendingCourses();
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Dashboard Pelajar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-blue-600 p-4 text-white flex justify-between">
+        <h1 class="font-bold text-xl">CodeLearn - Pelajar</h1>
+        <button onclick="logout()" class="bg-red-500 px-3 py-1 rounded">Logout</button>
+    </nav>
+
+    <div class="container mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="md:col-span-1 space-y-6">
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="font-bold mb-2">Statistik Saya</h3>
+                <div id="statsList" class="text-sm space-y-2">Loading...</div>
+            </div>
+            
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="font-bold mb-2 text-yellow-600">🏆 Leaderboard</h3>
+                <ul id="leaderboardList" class="text-sm"></ul>
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <div class="bg-white p-6 rounded shadow mb-6">
+                <div class="flex gap-2 mb-4">
+                    <input type="text" id="searchKey" placeholder="Cari course..." class="flex-1 p-2 border rounded">
+                    <button onclick="searchCourses()" class="bg-blue-600 text-white px-4 rounded">Cari</button>
+                </div>
+                <h3 class="font-bold text-lg mb-4">Daftar Course Tersedia</h3>
+                <div id="courseList" class="grid gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        checkAuth('pelajar');
+
+        async function loadDashboard() {
+            // Load Stats
+            const res = await fetchAPI('/student/dashboard');
+            const data = await res.json();
+            const statsHtml = data.courses.map(c => 
+                `<div class="flex justify-between"><span>${c.title}</span> <span class="text-xs bg-green-200 px-2 rounded">${c.status}</span></div>`
+            ).join('') || "Belum ada course.";
+            document.getElementById('statsList').innerHTML = statsHtml;
+
+            // Load Leaderboard
+            const resLead = await fetchAPI('/leaderboard');
+            const leads = await resLead.json();
+            document.getElementById('leaderboardList').innerHTML = leads.map((l, i) => 
+                `<li class="border-b py-1 flex justify-between"><span>${i+1}. ${l.username}</span> <b>${l.points} pts</b></li>`
+            ).join('');
+        }
+
+        async function searchCourses() {
+            const key = document.getElementById('searchKey').value;
+            const res = await fetchAPI(`/courses/search?keyword=${key}`);
+            const courses = await res.json();
+            
+            document.getElementById('courseList').innerHTML = courses.map(c => `
+                <div class="border p-4 rounded hover:bg-gray-50">
+                    <h4 class="font-bold">${c.title}</h4>
+                    <p class="text-sm text-gray-600">${c.description}</p>
+                    <button onclick="enroll(${c.id})" class="mt-2 bg-green-500 text-white px-3 py-1 rounded text-sm">Gabung</button>
+                </div>
+            `).join('');
+        }
+
+        async function enroll(id) {
+            const res = await fetchAPI(`/courses/${id}/enroll`, 'POST');
+            const data = await res.json();
+            alert(data.message || data.error);
+            loadDashboard(); // Refresh stats
+        }
+
+        loadDashboard();
+        searchCourses(); // Load initial
+    </script>
+</body>
+</html>

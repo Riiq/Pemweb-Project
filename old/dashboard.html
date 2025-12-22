@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CodeLearn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { dark: '#0B0F19', card: '#111827', primary: '#00E376' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark text-white font-sans antialiased flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-card border-r border-gray-800 flex-col hidden md:flex">
+        <div class="p-6">
+            <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-code text-white"></i> Code<span class="text-primary">Learn</span>
+            </a>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-2 mt-4">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-lg font-bold">
+                <i class="fas fa-th-large w-5"></i> Dashboard
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition">
+                <i class="fas fa-book w-5"></i> My Courses
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition">
+                <i class="fas fa-trophy w-5"></i> Leaderboard
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition">
+                <i class="fas fa-comment-alt w-5"></i> Community
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-gray-800">
+            <a href="index.html" class="flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-red-400 transition">
+                <i class="fas fa-sign-out-alt w-5"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header class="h-16 border-b border-gray-800 flex items-center justify-between px-8 bg-dark/90 backdrop-blur">
+            <div class="text-gray-400 text-sm breadcrumbs">
+                <span>App</span> <span class="mx-2">/</span> <span class="text-white">Dashboard</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2 px-3 py-1 bg-gray-800 rounded-full border border-gray-700">
+                    <i class="fas fa-fire text-orange-500"></i>
+                    <span class="font-bold text-sm">3 Day Streak</span>
+                </div>
+                <div class="flex items-center gap-2 px-3 py-1 bg-gray-800 rounded-full border border-gray-700">
+                    <i class="fas fa-coins text-yellow-400"></i>
+                    <span class="font-bold text-sm">1,240 XP</span>
+                </div>
+                <img src="https://ui-avatars.com/api/?name=Ahmad+Taufik&background=00E376&color=000" class="w-8 h-8 rounded-full border border-gray-600">
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-8">
+            <h1 class="text-3xl font-bold mb-8">Hello, Ahmad! 👋</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-card p-6 rounded-xl border border-gray-800">
+                    <p class="text-gray-400 text-sm font-semibold mb-2">Courses in Progress</p>
+                    <div class="text-3xl font-bold">3</div>
+                </div>
+                <div class="bg-card p-6 rounded-xl border border-gray-800">
+                    <p class="text-gray-400 text-sm font-semibold mb-2">Total Completed</p>
+                    <div class="text-3xl font-bold">12 <span class="text-sm text-green-500 font-normal">+2 this week</span></div>
+                </div>
+                <div class="bg-card p-6 rounded-xl border border-gray-800">
+                    <p class="text-gray-400 text-sm font-semibold mb-2">Current League</p>
+                    <div class="text-3xl font-bold text-primary">Gold III</div>
+                </div>
+            </div>
+
+            <h2 class="text-xl font-bold mb-5 flex items-center justify-between">
+                Continue Learning
+                <a href="#" class="text-sm text-primary hover:underline">View All</a>
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+                <div class="bg-card p-6 rounded-xl border border-gray-800 flex gap-5 items-center hover:border-gray-600 transition group cursor-pointer" onclick="window.location.href='course-learn.html'">
+                    <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-2xl shadow-lg">
+                        <i class="fab fa-python text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg mb-1 group-hover:text-primary transition">Python Masterclass</h3>
+                        <p class="text-sm text-gray-400 mb-3">Module 4: Data Structures</p>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full w-[65%]"></div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-2xl font-bold">65%</span>
+                    </div>
+                </div>
+
+                <div class="bg-card p-6 rounded-xl border border-gray-800 flex gap-5 items-center hover:border-gray-600 transition group">
+                    <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-yellow-400 to-orange-600 flex items-center justify-center text-2xl shadow-lg">
+                        <i class="fab fa-js text-white"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-lg mb-1 group-hover:text-primary transition">JavaScript Basics</h3>
+                        <p class="text-sm text-gray-400 mb-3">Module 2: Functions</p>
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full w-[30%]"></div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-2xl font-bold">30%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2">
+                    <h2 class="text-xl font-bold mb-5">Recommended for You</h2>
+                    <div class="bg-card rounded-xl border border-gray-800 overflow-hidden">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-gray-800 text-gray-400 uppercase">
+                                <tr>
+                                    <th class="px-6 py-3">Course Name</th>
+                                    <th class="px-6 py-3">Level</th>
+                                    <th class="px-6 py-3">Duration</th>
+                                    <th class="px-6 py-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800">
+                                <tr class="hover:bg-gray-800/50 transition">
+                                    <td class="px-6 py-4 font-bold"><i class="fab fa-react text-blue-400 mr-2"></i> React Frontend</td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 rounded bg-red-500/10 text-red-500 text-xs font-bold">Advanced</span></td>
+                                    <td class="px-6 py-4 text-gray-400">12h 30m</td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-primary hover:text-white font-bold text-xs border border-primary px-3 py-1 rounded hover:bg-primary/20 transition">Start</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-800/50 transition">
+                                    <td class="px-6 py-4 font-bold"><i class="fas fa-database text-green-400 mr-2"></i> SQL & Database</td>
+                                    <td class="px-6 py-4"><span class="px-2 py-1 rounded bg-blue-500/10 text-blue-500 text-xs font-bold">Beginner</span></td>
+                                    <td class="px-6 py-4 text-gray-400">8h 15m</td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-primary hover:text-white font-bold text-xs border border-primary px-3 py-1 rounded hover:bg-primary/20 transition">Start</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-bold mb-5">Top Learners</h2>
+                    <div class="bg-card rounded-xl border border-gray-800 p-5">
+                        <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-800">
+                            <div class="flex items-center gap-3">
+                                <div class="font-bold text-yellow-500 w-4">1</div>
+                                <img src="https://ui-avatars.com/api/?name=User+One&background=random" class="w-8 h-8 rounded-full">
+                                <span class="font-semibold text-sm">Favian Rifqi</span>
+                            </div>
+                            <span class="text-sm font-bold text-primary">2,400 XP</span>
+                        </div>
+                        <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-800">
+                            <div class="flex items-center gap-3">
+                                <div class="font-bold text-gray-400 w-4">2</div>
+                                <img src="https://ui-avatars.com/api/?name=User+Two&background=random" class="w-8 h-8 rounded-full">
+                                <span class="font-semibold text-sm">Ariq Syah</span>
+                            </div>
+                            <span class="text-sm font-bold text-primary">2,150 XP</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="font-bold text-orange-700 w-4">3</div>
+                                <img src="https://ui-avatars.com/api/?name=User+Three&background=random" class="w-8 h-8 rounded-full">
+                                <span class="font-semibold text-sm">Alvian Nur</span>
+                            </div>
+                            <span class="text-sm font-bold text-primary">1,980 XP</span>
+                        </div>
+                        <button class="w-full mt-6 py-2 text-xs font-bold text-gray-400 hover:text-white border border-gray-700 rounded-lg hover:bg-gray-800 transition">View Leaderboard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
