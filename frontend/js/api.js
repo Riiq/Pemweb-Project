@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000"; // Sesuaikan port backend Anda
+const API_URL = "https://codelearn-api.vercel.app/"; // Sesuaikan port backend Anda
 
 async function fetchAPI(endpoint, method = "GET", body = null) {
     const token = localStorage.getItem("token");
